@@ -1,0 +1,8 @@
+# Build output
+*.class
+Framework-Notificacao-MultiCanal/bin/
+
+# IDE
+.vscode/
+.idea/workspace.xml
+.idea/libraries/JUnit5.xml

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="Framework-Notificacao-MultiCanal">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Framework-Notificacao-MultiCanal.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

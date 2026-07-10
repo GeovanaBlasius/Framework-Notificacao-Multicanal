@@ -1,0 +1,141 @@
+@startuml Framework de Notificacoes Multicanal
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+interface Canal {
+  +enviar(n: Notificacao): boolean
+  +getNome(): String
+  +getTipo(): TipoCanal
+}
+
+abstract class CanalBase {
+  +enviar(n: Notificacao): boolean
+  #{abstract} validar(destinatario: String): boolean
+  #{abstract} formatar(n: Notificacao): String
+  #{abstract} descricaoErro(): String
+}
+
+class CanalEmail {
+  #validar(destinatario: String): boolean
+  #formatar(n: Notificacao): String
+  #descricaoErro(): String
+  +getNome(): String
+  +getTipo(): TipoCanal
+}
+
+class CanalSms {
+  #validar(destinatario: String): boolean
+  #formatar(n: Notificacao): String
+  #descricaoErro(): String
+  +getNome(): String
+  +getTipo(): TipoCanal
+}
+
+class CanalWhatsApp {
+  #validar(destinatario: String): boolean
+  #formatar(n: Notificacao): String
+  #descricaoErro(): String
+  +getNome(): String
+  +getTipo(): TipoCanal
+}
+
+class CanalPush {
+  #validar(destinatario: String): boolean
+  #formatar(n: Notificacao): String
+  #descricaoErro(): String
+  +getNome(): String
+  +getTipo(): TipoCanal
+}
+
+class CanalComLog {
+  -interno: Canal
+  +CanalComLog(interno: Canal)
+  +enviar(n: Notificacao): boolean
+  +getNome(): String
+  +getTipo(): TipoCanal
+}
+
+class CanalFactory {
+  -CanalFactory()
+  +{static} criar(tipo: TipoCanal): Canal
+}
+
+enum TipoCanal {
+  EMAIL
+  SMS
+  PUSH
+  WHATSAPP
+}
+
+class Notificacao {
+  -destinatario: String
+  -titulo: String
+  -mensagem: String
+  +getDestinatario(): String
+  +getTitulo(): String
+  +getMensagem(): String
+}
+
+class "Notificacao.Builder" as Builder {
+  -destinatario: String
+  -titulo: String
+  -mensagem: String
+  +Builder(destinatario: String)
+  +titulo(t: String): Builder
+  +mensagem(m: String): Builder
+  +build(): Notificacao
+}
+
+interface Ouvinte {
+  +aposEnvio(n: Notificacao, canal: Canal, sucesso: boolean): void
+}
+
+class Notificador {
+  -canais: List<Canal>
+  -ouvintes: List<Ouvinte>
+  +adicionarCanal(canal: Canal): void
+  +adicionarOuvinte(ouvinte: Ouvinte): void
+  +getCanais(): List<Canal>
+  +enviarPorTodos(n: Notificacao): int
+}
+
+class Main {
+  +{static} main(args: String[]): void
+}
+
+' --- Template Method: canais concretos herdam o algoritmo fixo ---
+CanalBase ..|> Canal
+CanalEmail --|> CanalBase
+CanalSms --|> CanalBase
+CanalWhatsApp --|> CanalBase
+CanalPush --|> CanalBase
+
+' --- Decorator: CanalComLog envolve qualquer Canal ---
+CanalComLog ..|> Canal
+CanalComLog o-- "1" Canal : interno
+
+' --- Factory Method: cria Canal a partir de TipoCanal ---
+CanalFactory ..> Canal : cria
+CanalFactory ..> TipoCanal : usa
+
+Canal ..> TipoCanal : usa
+
+' --- Builder: Builder monta Notificacao ---
+Notificacao +-- Builder
+Builder ..> Notificacao : cria
+
+' --- Observer: Notificador avisa Ouvinte ---
+Notificador o-- "0..*" Canal : canais
+Notificador o-- "0..*" Ouvinte : ouvintes
+Notificador ..> Notificacao : usa
+Ouvinte ..> Notificacao : usa
+Ouvinte ..> Canal : usa
+
+' --- Main monta o framework (cliente) ---
+Main ..> Notificador : usa
+Main ..> CanalFactory : usa
+Main ..> CanalComLog : usa
+Main ..> Builder : usa
+
+@enduml
