@@ -1,8 +1,18 @@
 # Build output
 *.class
 Framework-Notificacao-MultiCanal/bin/
+out/
+target/
+build/
 
-# IDE
+# IDE (IntelliJ, VS Code, Eclipse)
+.idea/
+*.iml
 .vscode/
-.idea/workspace.xml
-.idea/libraries/JUnit5.xml
+.classpath
+.project
+.settings/
+
+# Sistema
+.DS_Store
+Thumbs.db
